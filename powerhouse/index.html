@@ -415,6 +415,147 @@ svg{display:block}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar .pg-lb,:root:not([data-theme="light"]) .pg-a .btn .pl{color:hsl(160 60% 56%)}:root:not([data-theme="light"]) .pg-a .btn .pa{color:hsl(45 95% 58%)}}
 :root[data-theme="dark"] .topbar .pg-lb,:root[data-theme="dark"] .pg-a .btn .pl{color:hsl(160 60% 56%)}
 :root[data-theme="dark"] .pg-a .btn .pa{color:hsl(45 95% 58%)}
+/* ---------- home: the pathway ---------- */
+#app{position:relative;padding-top:env(safe-area-inset-top,0px)}
+.col.home2{gap:14px}
+.hp-top{gap:6px}
+.hp-top .pill{height:38px;padding:0 12px;gap:6px}
+.hp-rk{position:absolute;left:0;right:calc(50% + 58px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.hp-rk span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hp-rk b{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.05;color:var(--atp)}
+.hp-rk i{display:block;width:100%;max-width:96px;height:5px;margin:3px 0 1px;border-radius:3px;background:var(--line);overflow:hidden}
+.hp-rk s{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--atp));transition:width .8s ease}
+.hp-rk small{font-size:12.5px;line-height:1.25;color:var(--muted)}
+
+.hp-banner{position:sticky;top:6px;z-index:5;display:flex;align-items:center;gap:10px;height:76px;padding:0 10px 5px 18px;border-radius:20px;color:#fff;
+  background:hsl(var(--h) 46% 37%);box-shadow:inset 0 -5px 0 hsl(var(--h) 50% 26%),0 -8px 0 4px var(--bg);transition:background .3s,box-shadow .3s}
+.hp-bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hp-bk{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--h) 90% 90%);opacity:.92}
+.hp-bn{font-family:var(--display);font-weight:800;font-size:23px;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-banner.long .hp-bn{font-size:19px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.hp-banner.tight .hp-kp{padding:0;width:44px;justify-content:center}
+.hp-banner.tight .hp-kp span{display:none}
+.hp-kp{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-weight:700;font-size:14.5px}
+.hp-kp:active{background:rgba(255,255,255,.28)}
+.hp-kp svg{width:18px;height:18px;flex:none}
+.hp-banner.swap .hp-bt{animation:hpIn .28s ease-out}
+@keyframes hpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hp-path{position:relative;margin:2px 0 0}
+.hp-track{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.hp-road{fill:none;stroke:var(--line);stroke-width:20;stroke-linecap:round}
+.hp-dots{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 15;opacity:.4}
+.hp-node{position:absolute;transform:translate(-50%,-50%);z-index:1;border-radius:50%;transition:transform .1s ease}
+.hp-node:active{transform:translate(-50%,calc(-50% + 3px))}
+.hp-lbl{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:15px;line-height:1.2}
+.hp-lbl b{font-weight:700}
+.hp-lbl em{font-style:normal;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.hp-ch{--c-fill:hsl(var(--h) var(--tf-s) var(--tf-l));--c-ink:hsl(var(--h) var(--ti-s) var(--ti-l));display:block;width:124px;height:124px}
+.hp-ch .field{display:block;width:124px;max-width:none}
+.hp-ch .lens{box-shadow:inset 0 -7px 0 rgba(0,0,0,.13)}
+.hp-ch .ring-bg{stroke:var(--line);stroke-width:6}
+.hp-ch .ring-fg{stroke-width:6}
+.hp-ch.cur .field::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--c-ink);opacity:.4;animation:hpPulse 2.2s ease-in-out infinite}
+@keyframes hpPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.05);opacity:.15}}
+
+.hp-boss{--c-fill:var(--bad-soft);--c-ink:var(--bad);display:block;width:78px;height:78px}
+.hp-bc{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--bad-soft);box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 0 0 3px var(--bad)}
+.hp-bc .boss-svg{width:60px;height:60px;color:var(--bad)}
+.hp-boss .hp-lbl{font-size:14px}
+.hp-boss.won{--c-fill:var(--sunk);--c-ink:var(--muted)}
+.hp-boss.won .hp-bc{background:var(--sunk);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 3px var(--good)}
+.hp-boss.won .boss-svg{color:var(--muted);opacity:.7}
+.hp-won{position:absolute;right:-5px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:var(--good);color:var(--on-primary);display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.hp-won svg{width:17px;height:17px}
+
+.hp-daily{position:absolute;left:calc(50% - 44px);transform:translateY(-50%);display:flex;align-items:center;gap:14px;z-index:1;text-align:left}
+.hp-coin{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;padding-bottom:6px;
+  background:#FFC83D;color:#3B2A05;box-shadow:inset 0 -8px 0 #C48F10,0 12px 22px -12px rgba(196,143,16,.85);transition:transform .1s ease}
+.hp-coin svg{width:36px;height:36px;margin-left:5px}
+.hp-daily:active .hp-coin{transform:translateY(3px)}
+.hp-daily.done .hp-coin{background:var(--good);color:var(--on-primary);box-shadow:inset 0 -8px 0 rgba(0,0,0,.2)}
+.hp-daily.done .hp-coin svg{margin-left:0;width:38px;height:38px}
+.hp-dl{display:flex;flex-direction:column;gap:1px}
+.hp-dl b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1}
+.hp-dl span{font-size:14px;font-weight:700;color:var(--atp)}
+.hp-daily.done .hp-dl span{color:var(--good)}
+
+.hp-mito{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.hp-mito svg{width:92px;height:auto}
+.hp-say{position:absolute;transform:translate(-50%,-100%);z-index:2;padding:7px 13px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;white-space:nowrap;pointer-events:none}
+.hp-say::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+
+/* ---------- bottom tabs ---------- */
+#tabbar{position:relative;flex:none;z-index:4;background:var(--surface);border-top:2px solid var(--line);
+  padding:5px var(--gut-r) calc(5px + env(safe-area-inset-bottom,0px)) var(--gut-l)}
+.tb-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#tabbar [data-v]{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding-top:4px;color:var(--muted);font-size:12.5px;font-weight:700;border-radius:14px}
+.tb-ic{position:relative;display:grid;place-items:center;width:60px;height:32px;border-radius:999px;transition:background .15s,color .15s}
+.tb-ic svg{width:27px;height:27px}
+.tb-ic .f{fill:currentColor;fill-opacity:0;transition:fill-opacity .15s}
+#tabbar [aria-current="page"]{color:var(--ink)}
+#tabbar [aria-current="page"] .tb-ic{background:var(--primary-soft);color:var(--primary)}
+#tabbar [aria-current="page"] .tb-ic .f{fill-opacity:.22}
+.tb-n{position:absolute;top:-4px;right:5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--on-primary);
+  font-size:12px;font-weight:700;font-style:normal;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
+body:has(.bt-input:focus) #tabbar{display:none}
+.screen.tab-root .bar > [data-back]{display:none}
+.screen.tab-root .bar{min-height:44px}
+
+.hp-jump{position:absolute;right:max(var(--gut-r),calc((100% - 560px) / 2));bottom:calc(100% + 14px);width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:hsl(var(--h,268) 46% 37%);box-shadow:inset 0 -4px 0 hsl(var(--h,268) 50% 26%),0 10px 20px -8px rgba(0,0,0,.55)}
+.hp-jump svg{width:24px;height:24px;transition:transform .2s}
+.hp-jump.up svg{transform:rotate(180deg)}
+.hp-fact{position:absolute;left:max(var(--gut-l),calc((100% - 560px) / 2));right:max(var(--gut-r),calc((100% - 560px) / 2));bottom:calc(100% + 12px);
+  display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--bg);text-align:left;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.hp-fact span{font-size:16px;line-height:1.4}
+.hp-fact small{font-size:13px;opacity:.75}
+.hp-fact.swap{animation:hpIn .28s ease-out}
+
+/* ---------- Practice tab ---------- */
+.prac{display:flex;flex-direction:column;gap:12px}
+.prow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 14px 18px;border-radius:20px;background:var(--surface);text-align:left;
+  box-shadow:inset 0 -5px 0 var(--line),var(--shadow);transition:transform .1s ease}
+.prow:active{transform:translateY(2px)}
+.prow .mi{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.16)}
+.prow .mi svg{width:26px;height:26px}
+.prow > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.prow b{font-family:var(--display);font-weight:800;font-size:19px}
+.prow small{font-size:14px;color:var(--muted)}
+.prow .count{color:var(--accent);font-weight:700}
+.prow .chev{width:22px;height:22px;color:var(--muted);flex:none}
+
+/* ---------- chapter key points and boss sheets ---------- */
+.dialog.kp-sheet{max-width:440px;max-height:min(80vh,680px);padding:0;gap:0;overflow:hidden}
+.kp-head{display:flex;align-items:flex-start;gap:8px;padding:18px 10px 12px 20px;background:hsl(var(--h) 46% 37%);color:#fff}
+.kp-head > div{flex:1;min-width:0}
+.kp-head h2{font-size:24px}
+.kp-head .icon-btn{color:#fff}
+.kp-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.kp-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 16px}
+.kp-body h3{display:flex;gap:8px;align-items:baseline;font-size:16px;margin:14px 6px 6px}
+.kp-body h3 i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.kp-body ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.kp-body li button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 10px;border-radius:12px;text-align:left}
+.kp-body li button:active{background:var(--sunk)}
+.kp-body li b{flex:1;min-width:0;font-weight:700;font-size:15px}
+.kp-body li em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kp-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--lv)}
+.kp-body .lv-new .kp-dot{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.hp-bd{align-items:center;text-align:center}
+.hp-bd .boss-svg{width:108px;height:108px;color:var(--bad);--c-fill:var(--bad-soft)}
+.hp-bd .kp-k{color:var(--muted);opacity:1}
+.hp-bd h2{font-size:26px}
+.hp-bd > p{color:var(--muted)}
+.hp-rules{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)!important}
+.hp-rules span{display:flex;gap:2px;color:var(--bad)}
+.hp-rules svg{width:18px;height:18px}
+.hp-bd .row{width:100%}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hp-ch{--c-fill:hsl(var(--h) 36% 20%)}}
+:root[data-theme="dark"] .hp-ch{--c-fill:hsl(var(--h) 36% 20%)}
+@media (prefers-reduced-motion: reduce){.hp-ch.cur .field::before{animation:none}}
 .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .badge{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:12px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow)}
 .disc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;
@@ -2237,6 +2378,7 @@ let stack = [];
 let sess = null, sprint = null, game = null, sprintTimer = 0;
 function go(name, params, opts) {
   opts = opts || {};
+  if (name === 'world' && params && CH[params.ch] && S.lastCh !== params.ch) { S.lastCh = params.ch; save(); }
   if (opts.replace) stack.pop();
   if (opts.reset) stack = [];
   stack.push({ name, params: params || {} });
@@ -2254,6 +2396,7 @@ function render(animate) {
   el.innerHTML = `<div class="col${def.cls ? ' ' + def.cls : ''}">${def.html(top.params)}</div>`;
   el.scrollTop = 0;
   if (def.after) def.after(top.params);
+  tabSync(top);
 }
 function confirmBox(title, body, yes, onYes, danger) {
   const m = $('#modal');
@@ -2305,6 +2448,7 @@ const pickReview = () => shuffle(Object.keys(S.rv).slice(0, 10));
 function startQuiz(cfg, replace) {
   sess = Object.assign({ i: 0, streak: 0, best: 0, right: 0, wrong: 0, atp: 0, shown: 0, glyco: 0, ap: 0, missed: [], done: false, lives: null, hp: null, hpMax: 14 }, cfg);
   if (sess.kind === 'boss') { sess.lives = 3; sess.hp = sess.hpMax; }
+  if ((sess.kind === 'level' || sess.kind === 'boss') && CH[sess.ch]) S.lastCh = sess.ch;
   sess.queue = cfg.ids.slice();
   go('quiz', {}, { replace: !!replace });
 }
@@ -3045,7 +3189,7 @@ SCREENS.settings = {
       <div class="about">
         <p>Powerhouse turns MCAT biology into quick rounds across 12 chapters: ${fmt(Object.keys(QS).length)} multiple-choice questions, ${BANK.reduce((a, c) => a + c.tf.length, 0)} true-or-false facts, ${BANK.reduce((a, c) => a + c.match.length, 0)} match sets and ${BANK.reduce((a, c) => a + c.seq.length, 0)} pathways.</p>
         <p>Every question and explanation is original, written for this app. After each answer, tap the topic to see its key points or practice it.</p>
-        <p>Version 2.1. Progress is stored on this device. The first battle with a friend travels as a link; after that, battle turns sync through Powerhouse’s server so nobody has to resend. No sign-up needed. In the Android app, Google Play Games can keep your badges as achievements and put your scores on leaderboards.</p>
+        <p>Version 2.2. Progress is stored on this device. The first battle with a friend travels as a link; after that, battle turns sync through Powerhouse’s server so nobody has to resend. No sign-up needed. In the Android app, Google Play Games can keep your badges as achievements and put your scores on leaderboards.</p>
         <p>MCAT is a registered trademark of the Association of American Medical Colleges, which is not affiliated with this app.</p>
       </div>`;
   }
@@ -4423,6 +4567,272 @@ const navMi = (icon, cls) => `<span class="mi ${cls}">${NAV_ICON[icon]}</span>`;
 // Android app with Play Games: one tap from home to the leaderboards.
 const pgTopBtn = () => PG.on ? `<button class="icon-btn pg-lb" data-act="pgShow" data-what="leaderboards" aria-label="Leaderboards">${NAV_ICON.podium}</button>` : '';
 
+/* ================= home: one winding path through the chapters ================= */
+// Daily dose is the gold coin at the top. Under it each chapter is a node on a winding road, followed
+// by its boss. A banner pinned to the top names the chapter in view and opens its key points, and Mito
+// waits beside the chapter you're on. Sprint, Memory cells and Weak spots live on the Practice tab;
+// Battles and Badges get tabs of their own.
+const PATH_X = [33, 61, 67, 39];             // node centers across the path, in %, repeating
+const PATH_Y = { daily: 58, first: 220, toBoss: 146, toCh: 150, end: 96 };
+const HP_IC = {
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14M5.5 12.5l6.5 6.5 6.5-6.5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>'
+};
+const TAB_IC = {
+  home: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="f" d="M16 3.8c7 0 12.2 4.9 12.2 11.9 0 7.4-5.4 12.5-12.3 12.5S3.8 23.2 3.8 15.9C3.8 9 9.1 3.8 16 3.8z"/><circle cx="18.6" cy="13.6" r="5" class="n"/><path d="M8.6 21.5q2.2-2.6 4.6-.6" stroke-linecap="round"/></svg>',
+  practice: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28.5V17M16 17L8.6 7.6M16 17l7.4-9.4M4.8 10.6l3.8-3M27.2 10.6l-3.8-3"/><circle class="f" cx="16" cy="17" r="2.6"/></svg>',
+  battles: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect class="f" x="13" y="3" width="6" height="24" rx="3" transform="rotate(32 16 15)"/><rect class="f" x="13" y="3" width="6" height="24" rx="3" transform="rotate(-32 16 15)"/></svg>',
+  badges: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3l3.5 8M21.5 3L18 11"/><circle class="f" cx="16" cy="19.5" r="8.5"/><path d="M16 15.2l1.4 2.8 3.1.45-2.25 2.2.53 3.1L16 22.3l-2.78 1.45.53-3.1-2.25-2.2 3.1-.45z" fill="currentColor" stroke="none"/></svg>'
+};
+const TABS = [['home', 'Learn'], ['practice', 'Practice'], ['battles', 'Battles'], ['badges', 'Badges']];
+const isTab = name => TABS.some(t => t[0] === name);
+
+// The chapter you're working on: the last one you opened or played, or the next one whose boss is
+// still standing once you beat it. New players start at chapter 1.
+const bossWon = ch => !!(S.boss[ch] && S.boss[ch].won);
+function curChapter() {
+  const ids = BANK.map(c => c.id);
+  let i = Math.max(0, ids.indexOf(S.lastCh));
+  if (!bossWon(ids[i])) return ids[i];
+  for (let k = 1; k < ids.length; k++) { const c = ids[(i + k) % ids.length]; if (!bossWon(c)) return c; }
+  return ids[i];
+}
+let hpNodes = null;
+function pathNodes() {
+  if (hpNodes) return hpNodes;
+  const nodes = [{ t: 'daily', x: 50, y: PATH_Y.daily }];
+  let y = PATH_Y.first - PATH_Y.toCh, k = 0;
+  BANK.forEach(c => {
+    y += PATH_Y.toCh; nodes.push({ t: 'ch', ch: c.id, x: PATH_X[k++ % 4], y });
+    y += PATH_Y.toBoss; nodes.push({ t: 'boss', ch: c.id, x: PATH_X[k++ % 4], y });
+  });
+  return (hpNodes = { nodes, h: y + PATH_Y.end });
+}
+const hue = ch => WORLD[ch].h;
+
+function hpNode(n, cur, anim) {
+  if (n.t === 'daily') {
+    const done = S.daily.date === dayStr();
+    return `<button class="hp-daily${done ? ' done' : ''}" data-act="daily" style="top:${n.y}px" aria-label="Daily dose: 10 mixed questions${done ? ', done for today' : ', plus 20 ATP'}">
+      <span class="hp-coin">${done ? ICON.check : ICON.play}</span>
+      <span class="hp-dl"><b>Daily dose</b><span>${done ? 'Done today' : '+20 ATP today'}</span></span></button>`;
+  }
+  const W = WORLD[n.ch], pos = `left:${n.x}%;top:${n.y}px;--h:${W.h}`;
+  if (n.t === 'ch') {
+    const c = CH[n.ch], m = chMastery(n.ch), pct = Math.round(m * 100);
+    const from = !anim ? m : (homeMem.ring[n.ch] !== undefined ? homeMem.ring[n.ch] : 0);
+    return `<button class="hp-node hp-ch${n.ch === cur ? ' cur' : ''}" style="${pos}" data-go="world" data-ch="${n.ch}" aria-label="Chapter ${n.ch}, ${esc(c.title)}, ${pct}% mastered">
+      <span class="field">${ring(m, from)}<span class="lens">${specimen(n.ch)}</span></span>
+      <span class="hp-lbl"><b>${esc(W.short)}</b><em>${pct}%</em></span></button>`;
+  }
+  const won = bossWon(n.ch);
+  return `<button class="hp-node hp-boss${won ? ' won' : ''}" style="${pos}" data-act="pathBoss" data-ch="${n.ch}" aria-label="Chapter ${n.ch} boss, ${esc(W.boss)}${won ? ', defeated' : ''}">
+    <span class="hp-bc">${bossSVG(n.ch)}${won ? `<span class="hp-won">${ICON.check}</span>` : ''}</span>
+    <span class="hp-lbl"><b>${esc(W.boss)}</b></span></button>`;
+}
+function hpMito(cur) {
+  const n = pathNodes().nodes.find(x => x.t === 'ch' && x.ch === cur);
+  const x = n.x < 50 ? n.x + 44 : n.x - 44;
+  const here = CH[cur].ids.some(id => S.q[id] && S.q[id][0]);
+  const say = !S.answered ? 'Start here!' : here ? 'Keep going!' : 'Up next!';
+  return `<span class="hp-say" style="left:${x}%;top:${n.y - 44}px">${say}</span>
+    <button class="hp-mito mito-wrap bob" data-act="mito" style="left:${x}%;top:${n.y + 4}px" aria-label="Mito. Tap for a fact.">${mito(S.seen ? 'happy' : 'wow', 92)}</button>`;
+}
+const hpBannerIn = ch => `<div class="hp-bt"><span class="hp-bk">Chapter ${ch}</span><b class="hp-bn">${esc(WORLD[ch].short)}</b></div>
+  <button class="hp-kp" data-act="keyPoints" data-ch="${ch}">${HP_IC.book}<span>Key points</span></button>`;
+
+SCREENS.home = {
+  cls: 'home2',
+  html() {
+    const rk = rankInfo(), ds = dayStreak(), anim = FXON();
+    const shownAtp = anim && homeMem.atp !== null && homeMem.atp < S.atp ? homeMem.atp : S.atp;
+    const meterFrom = !anim ? Math.max(4, rk.pct * 100) : (homeMem.rank === rk.name && homeMem.pct !== null ? homeMem.pct : 0);
+    const cur = homeMem.cur = curChapter(), P = pathNodes();
+    return `
+      <header class="topbar hp-top">
+        <span class="pill atp" aria-label="${fmt(S.atp)} ATP">${ICON.atp}<b>${fmt(shownAtp)}</b></span>
+        <span class="pill sun" aria-label="${ds}-day streak">${ICON.sun}<span>${ds}</span></span>
+        ${pgTopBtn()}<button class="icon-btn" data-go="settings" aria-label="Settings">${ICON.gear}</button>
+      </header>
+      <section class="hp-banner" id="hpBanner" data-ch="${cur}" style="--h:${hue(cur)}">${hpBannerIn(cur)}</section>
+      <div class="hp-path" id="hpPath" style="height:${P.h}px">
+        <svg class="hp-track" id="hpTrack" aria-hidden="true"></svg>
+        <div class="hp-rk" style="top:${PATH_Y.daily}px" role="img" aria-label="Your rank: ${esc(rk.name)}${rk.next ? ', ' + fmt(rk.need) + ' ATP to ' + esc(rk.next) : ''}">
+          <span>Your rank</span><b>${esc(rk.name)}</b><i><s style="width:${meterFrom}%" data-w="${Math.max(4, rk.pct * 100)}"></s></i><small>${rk.next ? fmt(rk.need) + ' to ' + esc(rk.next) : 'Top rank'}</small></div>
+        ${P.nodes.map(n => hpNode(n, cur, anim)).join('')}
+        ${hpMito(cur)}
+      </div>`;
+  },
+  after() {
+    const rk = rankInfo(), pill = $('.pill.atp'), b = pill.querySelector('b');
+    if (FXON() && homeMem.atp !== null && homeMem.atp < S.atp) {
+      setTimeout(() => countUp(b, homeMem.atp, S.atp, 900, '', x => SFX.play('count', x), () => { bump(pill); SFX.play('bead'); }), 250);
+    }
+    homeMem.atp = S.atp;
+    const meter = $('.hp-rk s');
+    requestAnimationFrame(() => requestAnimationFrame(() => { meter.style.width = meter.dataset.w + '%'; }));
+    homeMem.pct = +meter.dataset.w; homeMem.rank = rk.name;
+    $$('.hp-ch').forEach((s, i) => {
+      const fg = s.querySelector('.ring-fg');
+      fg.style.transitionDelay = (i * 45) + 'ms';
+      requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = fg.dataset.off; }));
+      homeMem.ring[s.dataset.ch] = +fg.dataset.p;
+    });
+    hpDraw(); hpFit($('#hpBanner'));
+    const el = $('#screen');
+    if (homeMem.scroll != null) el.scrollTop = homeMem.scroll;
+    else if (S.daily.date === dayStr() && homeMem.cur !== BANK[0].id) hpScrollTo(homeMem.cur, false);
+    hpSync();
+    setTimeout(maybeRankUp, 500);
+    pendingBattle();
+  }
+};
+
+// The road: one smooth curve through every node center, drawn at the path's real width.
+function hpDraw() {
+  const box = $('#hpPath'), svg = $('#hpTrack'); if (!box || !svg) return;
+  const W = box.clientWidth, H = box.clientHeight;
+  const pts = pathNodes().nodes.map(n => [Math.round(n.x / 100 * W), n.y]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2; d += ` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`; }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.innerHTML = `<path class="hp-road" d="${d}"/><path class="hp-dots" d="${d}"/>`;
+}
+function hpScrollTo(ch, smooth) {
+  const el = $('#screen'), box = $('#hpPath'); if (!box) return;
+  const n = pathNodes().nodes.find(x => x.t === 'ch' && x.ch === ch); if (!n) return;
+  const y = box.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop + n.y - el.clientHeight * 0.5;
+  el.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduced ? 'smooth' : 'auto' });
+}
+// Long chapter names drop to a smaller size on two lines, then the Key points label shrinks to its icon.
+function hpFit(bn) {
+  const t = bn.querySelector('.hp-bn'), over = () => t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 6;
+  bn.classList.remove('long', 'tight');
+  if (over()) bn.classList.add('long');
+  if (over()) bn.classList.add('tight');
+  const k = bn.querySelector('.hp-kp'); k.setAttribute('aria-label', 'Key points for chapter ' + bn.dataset.ch);
+}
+// Keeps the pinned banner on the chapter in view, and offers a jump back to yours when it's off screen.
+function hpSync() {
+  const el = $('#screen'), box = $('#hpPath'), bn = $('#hpBanner'), jp = $('#tabbar .hp-jump');
+  if (!box || !bn) { if (jp) jp.hidden = true; return; }
+  const bb = bn.getBoundingClientRect().bottom, line = bb + (el.getBoundingClientRect().bottom - bb) * 0.42, top = box.getBoundingClientRect().top;
+  const chs = pathNodes().nodes.filter(n => n.t === 'ch');
+  let ch = chs[0].ch;
+  chs.forEach(n => { if (top + n.y - 110 <= line) ch = n.ch; });
+  if (+bn.dataset.ch !== ch) {
+    bn.dataset.ch = ch; bn.style.setProperty('--h', hue(ch));
+    bn.innerHTML = hpBannerIn(ch); hpFit(bn); bump(bn, 'swap');
+  }
+  if (jp) {
+    const n = chs.find(x => x.ch === homeMem.cur), sr = el.getBoundingClientRect(), y = top + n.y;
+    const dir = y < bn.getBoundingClientRect().bottom ? 'up' : y > sr.bottom - 30 ? 'down' : '';
+    jp.hidden = !dir || !!$('#tabbar .hp-fact');
+    jp.classList.toggle('up', dir === 'up');
+    jp.style.setProperty('--h', hue(homeMem.cur));
+    jp.setAttribute('aria-label', 'Back to chapter ' + homeMem.cur);
+  }
+}
+let hpRaf = 0;
+function hpScroll() {
+  const top = stack[stack.length - 1]; if (!top || top.name !== 'home') return;
+  homeMem.scroll = $('#screen').scrollTop;
+  if (!hpRaf) hpRaf = requestAnimationFrame(() => { hpRaf = 0; hpSync(); });
+}
+
+// Key points for a whole chapter: every topic, grouped by subsection, each opening its notes.
+function keyPoints(ch) {
+  const c = CH[ch], W = WORLD[ch], m = $('#modal');
+  const secs = Object.entries(c.sections).filter(([s]) => (SECTOPICS[s] || []).length);
+  m.innerHTML = `<div class="scrim" data-x="no"></div><div class="dialog kp-sheet" role="dialog" aria-modal="true" aria-labelledby="kpT" style="--h:${W.h}">
+    <div class="kp-head"><div><span class="kp-k">Chapter ${ch} key points</span><h2 id="kpT">${esc(W.short)}</h2></div><button class="icon-btn" data-x="no" aria-label="Close">${ICON.x}</button></div>
+    <div class="kp-body">${secs.map(([s, t]) => `<h3><i>${s}</i>${esc(t)}</h3><ul>${SECTOPICS[s].map(tid => {
+      const st = topicStats(tid); return `<li class="lv-${st.level}"><button data-tid="${tid}"><span class="kp-dot" aria-hidden="true"></span><b>${esc(TOP[tid].title)}</b><em>${LEVEL[st.level].label}</em></button></li>`; }).join('')}</ul>`).join('')}</div></div>`;
+  m.hidden = false;
+  m.onclick = e => {
+    const x = e.target.closest('[data-x],[data-tid]'); if (!x) return;
+    closeModal(); if (x.dataset.tid) openReader(x.dataset.tid);
+  };
+  SFX.play('whoosh'); hap('tap');
+  const f = m.querySelector('.kp-body button'); if (f) f.focus({ preventScroll: true });
+}
+// Tapping a boss on the path: who it is, the rules, then fight.
+function pathBoss(ch) {
+  const W = WORLD[ch], won = bossWon(ch), m = $('#modal');
+  m.innerHTML = `<div class="scrim" data-x="no"></div><div class="dialog hp-bd${won ? ' won' : ''}" role="dialog" aria-modal="true" aria-labelledby="bdT" style="--h:${W.h}">
+    ${bossSVG(ch)}<span class="kp-k">Chapter ${ch} boss${won ? ', defeated' : ''}</span><h2 id="bdT">${esc(W.boss)}</h2><p>${esc(W.line)}</p>
+    <p class="hp-rules"><span>${HP_IC.heart}${HP_IC.heart}${HP_IC.heart}</span>3 lives, 14 HP</p>
+    <div class="row"><button class="btn ghost" data-x="no">Not yet</button><button class="btn primary" data-x="yes">${won ? 'Rematch' : 'Fight'}</button></div></div>`;
+  m.hidden = false;
+  m.onclick = e => {
+    const x = e.target.closest('[data-x]'); if (!x) return;
+    closeModal(); if (x.dataset.x === 'yes') startQuiz({ kind: 'boss', ch, ids: shuffle(CH[ch].ids) });
+  };
+  SFX.play('tap'); hap('tap');
+  const y = m.querySelector('[data-x="yes"]'); if (y) y.focus({ preventScroll: true });
+}
+// Mito's facts pop up above the tab bar and stay long enough to read.
+let hpFactT = 0;
+function hpFact(f) {
+  const nav = $('#tabbar'); if (!nav || nav.hidden) return;
+  let el = nav.querySelector('.hp-fact');
+  if (!el) { el = document.createElement('button'); el.className = 'hp-fact'; el.setAttribute('aria-live', 'polite'); el.onclick = hpFactOff; nav.appendChild(el); }
+  el.innerHTML = `<span>${esc(f[1])}</span><small>From chapter ${f[0]}, ${esc(WORLD[f[0]].short)}. Tap to close.</small>`;
+  bump(el, 'swap'); clearTimeout(hpFactT); hpFactT = setTimeout(hpFactOff, 9000);
+  hpSync();
+}
+function hpFactOff() { clearTimeout(hpFactT); const el = $('#tabbar .hp-fact'); if (el) el.remove(); hpSync(); }
+
+/* ---------- Practice tab ---------- */
+SCREENS.practice = {
+  html() {
+    const rc = reviewCount(), wk = weakTopics(), w0 = wk[0], T0 = w0 && TOP[w0.tid], best = S.sprint.c0 || 0;
+    const focus = w0 ? `<section class="focus lv-${w0.level}" aria-label="Focus next"><span class="focus-k">Focus next</span>
+      <div class="focus-t"><b>${esc(T0.title)}</b><small>${esc(T0.sec + ' ' + secTitle(T0.sec))}. ${esc(statLine(w0))}</small></div>
+      <div class="focus-a"><button class="btn primary" data-act="drillTopic" data-topic="${T0.id}">Drill it</button><button class="btn ghost" data-act="read" data-topic="${T0.id}">Key points</button></div></section>` : '';
+    return `<div class="bar"><span class="bar-title">Practice</span></div>
+      ${focus}
+      <div class="prac">
+        <button class="prow" data-act="sprint" data-ch="0">${navMi('bolt', 'mi-sp')}<span><b>Sprint</b><small>60 seconds of true or false${best ? `, best ${best}` : ''}</small></span>${HP_IC.chev}</button>
+        <button class="prow" data-act="review">${navMi('review', 'mi-mc')}<span><b>Memory cells</b><small>${rc ? `<span class="count">${rc}</span> missed to review` : 'Nothing to review yet'}</small></span>${HP_IC.chev}</button>
+        <button class="prow" data-go="weak">${navMi('target', 'mi-wk')}<span><b>Weak spots</b><small>${wk.length ? `<span class="count">${wk.length}</span> ${wk.length === 1 ? 'topic' : 'topics'} to review` : S.answered ? 'All solid so far' : 'See what to review'}</small></span>${HP_IC.chev}</button>
+      </div>`;
+  }
+};
+
+/* ---------- tab bar ---------- */
+(function () {
+  const nav = document.createElement('nav'); nav.id = 'tabbar'; nav.hidden = true; nav.setAttribute('aria-label', 'Sections');
+  nav.innerHTML = `<div class="tb-in">${TABS.map(([k, l]) => `<button data-act="tab" data-v="${k}"><span class="tb-ic">${TAB_IC[k]}<i class="tb-n" hidden></i></span><span class="tb-l">${l}</span></button>`).join('')}</div>
+    <button class="hp-jump" data-act="pathJump" hidden aria-label="Back to your chapter">${HP_IC.down}</button>`;
+  $('#app').appendChild(nav);
+  $('#screen').addEventListener('scroll', hpScroll, { passive: true });
+  window.addEventListener('resize', () => { const t = stack[stack.length - 1]; if (t && t.name === 'home') { hpDraw(); hpSync(); } });
+})();
+function tabSync(top) {
+  const nav = $('#tabbar'), on = isTab(top.name);
+  nav.hidden = !on;
+  $('#screen').classList.toggle('tab-root', on && stack.length <= 2);
+  if (!on) return;
+  $$('#tabbar [data-v]').forEach(b => {
+    b.setAttribute('aria-current', b.dataset.v === top.name ? 'page' : 'false');
+    const n = b.dataset.v === 'practice' ? reviewCount() : b.dataset.v === 'battles' ? bMoves() : 0, i = b.querySelector('.tb-n');
+    i.hidden = !n; i.textContent = n > 99 ? '99+' : n;
+    b.setAttribute('aria-label', TABS.find(t => t[0] === b.dataset.v)[1] + (n ? ', ' + n + (b.dataset.v === 'practice' ? ' to review' : ' waiting on you') : ''));
+  });
+  if (top.name !== 'home') { hpFactOff(); $('#tabbar .hp-jump').hidden = true; }
+}
+function tabGo(v) {
+  SFX.play('tap'); hap('tap');
+  const top = stack[stack.length - 1];
+  if (top.name === v && stack.length <= (v === 'home' ? 1 : 2)) return $('#screen').scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  if (v === 'home') return go('home', {}, { reset: true });
+  stack = [{ name: 'home', params: {} }];
+  go(v);
+}
+
 /* ================= events ================= */
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
@@ -4454,8 +4864,13 @@ document.addEventListener('click', e => {
       FX.ring(x, y, tok('--mito'), 60, 0.4, 4);
       const f = pick(FACTS), box = $('.fact');
       if (box) { box.innerHTML = `<p>${esc(f[1])}</p><p class="small">From chapter ${f[0]}, ${esc(WORLD[f[0]].short)}</p>`; bump(box, 'swap'); }
+      else hpFact(f);
       return;
     }
+    case 'tab': return tabGo(d.v);
+    case 'keyPoints': return keyPoints(+d.ch);
+    case 'pathBoss': return pathBoss(+d.ch);
+    case 'pathJump': SFX.play('tap'); hap('tap'); return hpScrollTo(homeMem.cur, true);
     case 'read': return openReader(d.topic, d.q);
     case 'drillTopic': return drillTopic(d.topic);
     case 'drillSec': return drillSection(d.sec);
